@@ -63,7 +63,7 @@
         </p>
       </div>
 
-      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+    <form onsubmit="event.preventDefault(); handleAdminLogin(event);" class="space-y-3.5">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Admin Email</label>
           <input
