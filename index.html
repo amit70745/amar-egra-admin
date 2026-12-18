@@ -63,15 +63,13 @@
         </p>
       </div>
 
-    <form onsubmit="event.preventDefault(); handleAdminLogin(event);" class="space-y-3.5">
+      <div class="space-y-3.5">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Admin Email</label>
           <input
             type="email"
             id="loginEmailInput"
-            required
             autocomplete="email"
-            placeholder="admin@example.com"
             class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:bg-white focus:outline-none focus:border-[#0C831F] focus:ring-4 focus:ring-emerald-500/10 transition"
           />
         </div>
@@ -80,15 +78,15 @@
           <input
             type="password"
             id="loginPasswordInput"
-            required
             autocomplete="current-password"
-            placeholder="••••••••"
             class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:bg-white focus:outline-none focus:border-[#0C831F] focus:ring-4 focus:ring-emerald-500/10 transition"
           />
         </div>
         <p id="loginErrorMsg" class="hidden text-xs font-bold text-red-600 text-center bg-red-50 border border-red-100 rounded-xl px-3 py-2"></p>
-<button id="loginSubmitBtn" type="button" onclick="handleAdminLogin(event)" class="btn-emerald w-full py-3.5 rounded-2xl text-white text-sm font-black tracking-wide transition">        </button>
-      </form>
+        <button id="loginSubmitBtn" type="button" class="btn-emerald w-full py-3.5 rounded-2xl text-white text-sm font-black tracking-wide transition">
+          Sign In to Dashboard
+        </button>
+      </div>
       <p class="text-[10px] text-center font-semibold text-slate-400 mt-5">Egra &amp; Purba Medinipur • PIN 721422</p>
     </div>
   </div>
@@ -105,4 +103,1486 @@
             <path d="M13 6V27C13 37.4934 21.5066 46 32 46C42.4934 46 51 37.4934 51 27V6H39.5V27C39.5 31.1421 36.1421 34.5 32 34.5C27.8579 34.5 24.5 31.1421 24.5 27V6H13Z" fill="#6BB33B"/>
           </svg>
         </div>
-        <div class="min-
+        <div class="min-w-0">
+          <h2 class="text-sm font-black text-white tracking-tight truncate">Amar Egra Admin</h2>
+          <p class="text-[10px] font-semibold text-emerald-400">Control Center v2</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto no-scrollbar">
+        <button id="sideBtn-shops" onclick="switchAdminSection('shops')" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#0C831F] text-white text-xs font-extrabold transition">
+          <span>🏪</span><span>Shops &amp; Services</span>
+        </button>
+        <button id="sideBtn-categories" onclick="switchAdminSection('categories')" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          <span>📂</span><span>Categories</span>
+        </button>
+        <button id="sideBtn-ads" onclick="switchAdminSection('ads')" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          <span>📢</span><span>Banner Ads</span>
+        </button>
+        <button id="sideBtn-sos" onclick="switchAdminSection('sos')" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          <span>🩸</span><span>SOS &amp; Blood Donors</span>
+        </button>
+        <button id="sideBtn-helplines" onclick="switchAdminSection('helplines')" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          <span>☎️</span><span>Public Helplines</span>
+        </button>
+        <button id="sideBtn-withdraws" onclick="switchAdminSection('withdraws')" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          <span class="flex items-center gap-3"><span>💸</span><span>UPI Withdraws</span></span>
+          <span id="sideWithdrawBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black">0</span>
+        </button>
+        <button id="sideBtn-users" onclick="switchAdminSection('users')" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          <span class="flex items-center gap-3"><span>👥</span><span>Users</span></span>
+          <span id="sideUsersBadge" class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-black">0</span>
+        </button>
+        <button id="sideBtn-settings" onclick="switchAdminSection('settings')" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          <span>⚙️</span><span>Backup &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800/80">
+        <button onclick="logoutAdmin()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-red-600/90 text-slate-200 hover:text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
+          <span>🔒</span><span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 lg:px-6 pb-3 flex items-center justify-between gap-3" style="padding-top: calc(12px + env(safe-area-inset-top, 0px));">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="lg:hidden w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
+              <path d="M13 58V37C13 26.5066 21.5066 18 32 18C42.4934 18 51 26.5066 51 37V58H39.5V37C39.5 32.8579 36.1421 29.5 32 29.5C27.8579 29.5 24.5 32.8579 24.5 37V58H13Z" fill="#E5A910"/>
+              <path d="M13 6V27C13 37.4934 21.5066 46 32 46C42.4934 46 51 37.4934 51 27V6H39.5V27C39.5 31.1421 36.1421 34.5 32 34.5C27.8579 34.5 24.5 31.1421 24.5 27V6H13Z" fill="#6BB33B"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="pageTitle" class="text-base lg:text-lg font-black text-slate-900 tracking-tight truncate">Shops &amp; Services</h1>
+              <span id="syncModeBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#0C831F] border border-emerald-200 shrink-0">Cloud Live</span>
+            </div>
+            <p class="text-[11px] font-medium text-slate-500 truncate">Egra &amp; Purba Medinipur • Live Directory Management</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openShopFormModal()" class="btn-emerald hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs font-extrabold whitespace-nowrap">
+            <span>+ Add Shop</span>
+          </button>
+          <button onclick="logoutAdmin()" class="lg:hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Nav Tabs -->
+      <div class="lg:hidden bg-white border-b border-slate-200 px-4 py-2 sticky top-[61px] z-20">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button id="tabBtn-shops" onclick="switchAdminSection('shops')" class="px-3.5 py-2 rounded-xl bg-[#0C831F] text-white text-xs font-extrabold whitespace-nowrap transition">🏪 Shops</button>
+          <button id="tabBtn-categories" onclick="switchAdminSection('categories')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition">📂 Categories</button>
+          <button id="tabBtn-ads" onclick="switchAdminSection('ads')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition">📢 Ads</button>
+          <button id="tabBtn-sos" onclick="switchAdminSection('sos')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition">🩸 SOS</button>
+          <button id="tabBtn-helplines" onclick="switchAdminSection('helplines')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition">☎️ Helplines</button>
+          <button id="tabBtn-withdraws" onclick="switchAdminSection('withdraws')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition">💸 UPI (<span id="withdrawTabBadge">0</span>)</button>
+          <button id="tabBtn-users" onclick="switchAdminSection('users')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition">👥 Users (<span id="usersTabBadge">0</span>)</button>
+          <button id="tabBtn-settings" onclick="switchAdminSection('settings')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition">⚙️ Backup</button>
+        </div>
+      </div>
+
+      <!-- Main Scrollable Content -->
+      <main class="flex-1 px-2.5 sm:px-4 lg:p-6 py-3 max-w-full lg:max-w-6xl w-full mx-auto space-y-4 pb-16">
+
+        <!-- KPI Summary Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="pro-card rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0C831F] flex items-center justify-center text-lg shrink-0">🏪</div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-500 uppercase">Shops</p>
+              <p id="kpiShops" class="text-xl font-black text-slate-900 leading-tight">0</p>
+            </div>
+          </div>
+          <div class="pro-card rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">📢</div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-500 uppercase">Banners</p>
+              <p id="kpiAds" class="text-xl font-black text-slate-900 leading-tight">0</p>
+            </div>
+          </div>
+          <div class="pro-card rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">🩸</div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-500 uppercase">Donors</p>
+              <p id="kpiDonors" class="text-xl font-black text-slate-900 leading-tight">0</p>
+            </div>
+          </div>
+          <div class="pro-card rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg shrink-0">☎️</div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-500 uppercase">Helplines</p>
+              <p id="kpiHelplines" class="text-xl font-black text-slate-900 leading-tight">0</p>
+            </div>
+          </div>
+          <div class="pro-card rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shrink-0">💸</div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-500 uppercase">Pending UPI</p>
+              <p id="kpiWithdraws" class="text-xl font-black text-slate-900 leading-tight">0</p>
+            </div>
+          </div>
+          <div class="pro-card rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg shrink-0">👥</div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-500 uppercase">Users</p>
+              <p id="kpiUsers" class="text-xl font-black text-slate-900 leading-tight">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 1. SHOPS & SERVICES ==================== -->
+        <section id="sec-shops" class="admin-sec animate-fade space-y-4">
+          <div class="pro-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-black text-slate-900">Manage Directory Listings</h2>
+              <p class="text-xs text-slate-500">Add, edit, verify, or feature shops, clinics, hotels &amp; salons in Amar Egra.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="switchAdminSection('categories'); setTimeout(() => document.getElementById('catFullName').focus(), 100);" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">
+                + New Category
+              </button>
+              <button onclick="openShopFormModal()" class="btn-emerald px-4 py-2.5 rounded-xl text-white text-xs font-extrabold">
+                + Add New Shop
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input
+              type="text"
+              id="adminShopSearch"
+              oninput="renderAdminShops()"
+              placeholder="Search by shop name, phone, or area..."
+              class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#0C831F]"
+            />
+            <select id="adminShopCatFilter" onchange="renderAdminShops()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold focus:outline-none focus:border-[#0C831F]">
+              <option value="All">All Categories</option>
+            </select>
+          </div>
+
+          <div id="adminShopsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== 2. CATEGORIES ==================== -->
+        <section id="sec-categories" class="admin-sec hidden animate-fade space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 pro-card p-5 rounded-2xl h-fit">
+              <h2 class="text-sm font-black text-slate-900 mb-1">+ Add New App Category</h2>
+              <p class="text-xs text-slate-500 mb-3.5">Create custom categories with preset or uploaded icons.</p>
+
+              <form onsubmit="addNewCategory(event)" class="space-y-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Category Name *</label>
+                  <input type="text" id="catFullName" required placeholder="e.g., Hardware &amp; Building Materials" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Short Label *</label>
+                    <input type="text" id="catShortName" required maxlength="16" placeholder="e.g., Hardware" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Badge Color</label>
+                    <select id="catColorTheme" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]">
+                      <option value="emerald">Emerald Green</option>
+                      <option value="amber">Amber Gold</option>
+                      <option value="sky">Sky Blue</option>
+                      <option value="rose">Rose Pink</option>
+                      <option value="indigo">Indigo Violet</option>
+                      <option value="orange">Warm Orange</option>
+                      <option value="purple">Royal Purple</option>
+                      <option value="slate">Slate Dark</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Icon (Preset or Upload)</label>
+                  <input type="hidden" id="catIconKey" value="store" />
+                  <div id="catIconPickerGrid" class="grid grid-cols-6 gap-1.5 mb-2"></div>
+                  <div class="flex items-center gap-2">
+                    <label class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#0C831F] text-[11px] font-extrabold cursor-pointer transition">
+                      <span>+ Upload Icon Image</span>
+                      <input type="file" id="catCustomIconFile" accept="image/*" onchange="handleCategoryIconUpload(event)" class="hidden" />
+                    </label>
+                    <button type="button" id="clearCustomCatIconBtn" onclick="clearCustomCategoryIcon()" class="hidden px-2.5 py-2 rounded-xl bg-red-50 text-red-600 text-[11px] font-bold">
+                      Reset
+                    </button>
+                  </div>
+                  <div id="catCustomIconPreviewBox" class="hidden mt-2 flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
+                    <img id="catCustomIconPreview" class="w-8 h-8 rounded-lg object-contain bg-white border border-slate-200 p-0.5" alt="Custom Category Icon" />
+                    <span class="text-[11px] font-bold text-slate-700">Custom icon ready</span>
+                  </div>
+                </div>
+                <button type="submit" class="btn-emerald w-full py-2.5 rounded-xl text-white text-xs font-extrabold transition">
+                  + Add Category Live
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-slate-900">Active Categories (<span id="catListCount">0</span>)</h3>
+                <span class="text-[11px] font-semibold text-slate-500">Shown on Home &amp; Filter Chips</span>
+              </div>
+              <div id="adminCategoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. BANNER ADS ==================== -->
+        <section id="sec-ads" class="admin-sec hidden animate-fade space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 pro-card p-5 rounded-2xl h-fit">
+              <h2 class="text-sm font-black text-slate-900 mb-1">+ Publish Advertisement Banner</h2>
+              <p class="text-xs text-slate-500 mb-3.5">Promote shops, events, offers, coaching, or public notices.</p>
+
+              <form onsubmit="saveNewBanner(event)" class="space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Ad Type</label>
+                    <select id="adType" onchange="syncAdTagFromType()" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]">
+                      <option value="Shop Offer">Shop / Store Offer</option>
+                      <option value="Brand Promo">Brand / Product Ad</option>
+                      <option value="Event & Mela">Event / Mela / Festival</option>
+                      <option value="Tuition & Coaching">Coaching / Admission</option>
+                      <option value="Health Camp">Health / Medical Camp</option>
+                      <option value="Property & Rent">Property / To-Let</option>
+                      <option value="Public Notice">General Notice / Info</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Color Theme</label>
+                    <select id="adTheme" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]">
+                      <option value="emerald">Emerald Green</option>
+                      <option value="amber">Amber Gold</option>
+                      <option value="crimson">Crimson Red</option>
+                      <option value="royal">Royal Navy</option>
+                    </select>
+                  </div>
+                </div>
+                <input type="text" id="adTag" required value="Shop Offer • Egra" placeholder="Badge Tag" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+                <input type="text" id="adTitle" required placeholder="Main Headline" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+                <input type="text" id="adSubtitle" required placeholder="Offer / Event Description" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <label class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#0C831F] text-xs font-extrabold cursor-pointer transition">
+                      <span>Upload Photo</span>
+                      <input type="file" id="adImageFile" accept="image/*" onchange="handleImageUpload(event, 'adImage', 'adImagePreview')" class="hidden" />
+                    </label>
+                    <input type="text" id="adImage" oninput="updatePreviewFromUrl('adImage', 'adImagePreview')" placeholder="Or paste image URL..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+                  </div>
+                  <img id="adImagePreview" class="hidden w-full h-24 object-cover rounded-xl border border-slate-200" alt="Banner Preview" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="adActionType" onchange="toggleAdActionInput()" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]">
+                    <option value="tel">Direct Call</option>
+                    <option value="wa">WhatsApp Chat</option>
+                    <option value="url">Website Link</option>
+                    <option value="none">Display Only</option>
+                  </select>
+                  <input type="text" id="adActionValue" placeholder="e.g., 7074529365" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+                </div>
+                <input type="text" id="adCtaText" required placeholder="Button Label (e.g., Call Now)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+                <button type="submit" class="btn-emerald w-full py-2.5 rounded-xl text-white text-xs font-extrabold transition">
+                  Publish Banner Live
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-slate-900">Live Carousel Banners (<span id="adListCount">0</span>)</h3>
+                <span class="text-[11px] font-semibold text-slate-500">Auto-slides on User App Home</span>
+              </div>
+              <div id="adminBannersContainer" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. SOS & BLOOD DONORS ==================== -->
+        <section id="sec-sos" class="admin-sec hidden animate-fade space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="pro-card p-5 rounded-2xl space-y-3">
+              <h2 class="text-sm font-black text-red-700">🩸 Add Verified Blood Donor</h2>
+              <form onsubmit="addBloodDonor(event)" class="grid grid-cols-2 gap-2.5">
+                <input type="text" id="donorName" required placeholder="Donor Full Name" class="col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                <select id="donorGroup" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-black text-red-600">
+                  <option value="O+">O+ Positive</option>
+                  <option value="B+">B+ Positive</option>
+                  <option value="A+">A+ Positive</option>
+                  <option value="AB+">AB+ Positive</option>
+                  <option value="O-">O- Negative</option>
+                  <option value="B-">B- Negative</option>
+                  <option value="A-">A- Negative</option>
+                  <option value="AB-">AB- Negative</option>
+                </select>
+                <input type="tel" id="donorPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-Digit Mobile" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                <input type="text" id="donorArea" required placeholder="Village / Area (e.g., Urdhabpur, Egra)" class="col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold transition">
+                  + Add Blood Donor
+                </button>
+              </form>
+              <div id="adminDonorsList" class="space-y-2 pt-3 border-t border-slate-100"></div>
+            </div>
+
+            <div class="pro-card p-5 rounded-2xl space-y-3">
+              <h2 class="text-sm font-black text-slate-900">🚑 Add Emergency SOS / Ambulance</h2>
+              <form onsubmit="addSosContact(event)" class="space-y-2.5">
+                <input type="text" id="sosTitle" required placeholder="Service Title (e.g., 24x7 Oxygen Ambulance)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input type="text" id="sosArea" required placeholder="Location / Stand" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                  <input type="text" id="sosPhone" required placeholder="Phone Number" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">
+                  + Add SOS Contact
+                </button>
+              </form>
+              <div id="adminSosList" class="space-y-2 pt-3 border-t border-slate-100"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. PUBLIC HELPLINES ==================== -->
+        <section id="sec-helplines" class="admin-sec hidden animate-fade space-y-4">
+          <div class="pro-card p-5 rounded-2xl">
+            <h2 class="text-sm font-black text-slate-900 mb-3">☎️ Add Public Citizen Helpline</h2>
+            <form onsubmit="addPublicHelpline(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input type="text" id="hlBadge" required placeholder="Tag (e.g., ELECTRICITY)" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold uppercase" />
+              <input type="text" id="hlTitle" required placeholder="Helpline Title" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+              <input type="text" id="hlDesc" required placeholder="Short Description" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+              <div class="flex gap-2">
+                <input type="text" id="hlPhone" required placeholder="Number" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+                <button type="submit" class="btn-emerald px-4 py-2 rounded-xl text-white text-xs font-extrabold shrink-0">Add</button>
+              </div>
+            </form>
+          </div>
+          <div id="adminHelplinesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- ==================== 6. UPI WITHDRAW REQUESTS ==================== -->
+        <section id="sec-withdraws" class="admin-sec hidden animate-fade space-y-4">
+          <div class="pro-card p-5 rounded-2xl flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-black text-slate-900">💸 Refer &amp; Earn — UPI Withdrawal Requests</h2>
+              <p class="text-xs text-slate-500">Copy the user's UPI ID, pay via PhonePe/GPay/Paytm, and mark Paid or Rejected.</p>
+            </div>
+            <span id="withdrawPendingLabel" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold shrink-0">0 Pending</span>
+          </div>
+          <div id="adminWithdrawsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- ==================== 7. LOGGED-IN USERS ==================== -->
+        <section id="sec-users" class="admin-sec hidden animate-fade space-y-4">
+          <div class="pro-card p-5 rounded-2xl flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-black text-slate-900">👥 Logged-in &amp; Registered Users</h2>
+              <p class="text-xs text-slate-500">Users who have signed in to Amar Egra with their login method and timestamp.</p>
+            </div>
+            <span id="usersTotalLabel" class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold shrink-0">0 Users</span>
+          </div>
+          <div id="adminUsersList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- ==================== 8. BACKUP & SETTINGS ==================== -->
+        <section id="sec-settings" class="admin-sec hidden animate-fade space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="pro-card p-5 rounded-2xl space-y-3">
+              <h2 class="text-sm font-black text-slate-900">📦 Export Full Data Backup (JSON)</h2>
+              <p class="text-xs text-slate-500 leading-relaxed">Download a complete snapshot of all Shops, Categories, Banner Ads, Blood Donors, Helplines, and UPI Requests.</p>
+              <button onclick="exportBackupJson()" class="btn-emerald w-full py-2.5 rounded-xl text-white text-xs font-extrabold">
+                Download Backup (.json)
+              </button>
+            </div>
+
+            <div class="pro-card p-5 rounded-2xl space-y-3">
+              <h2 class="text-sm font-black text-slate-900">📥 Restore Data Backup (JSON)</h2>
+              <p class="text-xs text-slate-500 leading-relaxed">Import a previously downloaded Amar Egra Admin backup file to restore all records.</p>
+              <label class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center cursor-pointer transition">
+                <span>Choose Backup File</span>
+                <input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT SHOP MODAL ==================== -->
+  <div id="shopFormModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[460px] rounded-3xl p-6 shadow-2xl border border-slate-200 max-h-[90dvh] overflow-y-auto animate-fade">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="shopModalTitle" class="text-base font-black text-slate-900">Add New Shop / Service</h3>
+        <button onclick="closeShopFormModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <form onsubmit="saveShopForm(event)" class="space-y-3">
+        <input type="hidden" id="editShopId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Shop / Service Name *</label>
+          <input type="text" id="sName" required placeholder="e.g., Egra Royal Family Restaurant" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-slate-700">Category *</label>
+              <button type="button" onclick="closeShopFormModal(); switchAdminSection('categories'); setTimeout(() => document.getElementById('catFullName').focus(), 100);" class="text-[10px] font-extrabold text-[#0C831F] hover:underline">+ New</button>
+            </div>
+            <select id="sCategory" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp *</label>
+            <input type="tel" id="sPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-Digit Number" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Address (721422) *</label>
+          <input type="text" id="sAddress" required placeholder="e.g., Urdhabpur / Egra Bazar / College More" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Owner Name</label>
+            <input type="text" id="sOwner" placeholder="Proprietor Name" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Working Hours *</label>
+            <input type="text" id="sHours" required value="9:00 AM - 9:00 PM" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Cover Photo (Upload or URL)</label>
+          <div class="flex items-center gap-2">
+            <label class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#0C831F] text-xs font-extrabold cursor-pointer transition">
+              <span>Choose Photo</span>
+              <input type="file" id="sImageFile" accept="image/*" onchange="handleImageUpload(event, 'sImage', 'sImagePreview')" class="hidden" />
+            </label>
+            <input type="text" id="sImage" oninput="updatePreviewFromUrl('sImage', 'sImagePreview')" placeholder="Or paste URL..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+          </div>
+          <div id="sImagePreviewWrap" class="hidden relative mt-2 rounded-xl overflow-hidden border border-slate-200 h-32 bg-slate-100">
+            <img id="sImagePreview" class="w-full h-full object-cover" alt="Shop Cover Preview" />
+            <button type="button" onclick="clearUploadedPhoto('sImage', 'sImageFile', 'sImagePreviewWrap')" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-slate-900/80 text-white text-[10px] font-bold">
+              Remove
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Search Keywords (Tags)</label>
+          <input type="text" id="sTags" placeholder="e.g., grocery hotel salon biryani" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">About / Description</label>
+          <textarea id="sDesc" rows="2" placeholder="Short description about products, services or offers..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Extra Gallery Image URLs (Comma separated)</label>
+          <input type="text" id="sExtraImages" placeholder="https://.../img2.jpg, https://.../img3.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#0C831F]" />
+        </div>
+        <div class="flex items-center gap-5 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-extrabold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="sVerified" checked class="w-4 h-4 accent-[#0C831F] rounded" />
+            <span>✓ Verified Badge</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-extrabold text-amber-700 cursor-pointer">
+            <input type="checkbox" id="sFeatured" class="w-4 h-4 accent-amber-500 rounded" />
+            <span>★ Featured</span>
+          </label>
+        </div>
+        <button type="submit" class="btn-emerald w-full py-3 rounded-2xl text-white text-sm font-black tracking-wide transition mt-2">
+          Save &amp; Publish Listing
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-200 z-50 whitespace-nowrap"></div>
+
+  <!-- Firebase Modular SDK + Admin Control Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCydT_iDfFOyh95xJNvbysHpNrkt2KM1Rs",
+      authDomain: "amar-egra.firebaseapp.com",
+      databaseURL: "https://amar-egra-default-rtdb.firebaseio.com",
+      projectId: "amar-egra",
+      storageBucket: "amar-egra.firebasestorage.app",
+      messagingSenderId: "1047123639184",
+      appId: "1:1047123639184:web:daa98de84db1bfcb6c1115",
+      measurementId: "G-F85882X0M2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const firebaseEnabled = true;
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    const SECTION_TITLES = {
+      shops: "Shops & Services",
+      categories: "Categories",
+      ads: "Banner Ads",
+      sos: "SOS & Blood Donors",
+      helplines: "Public Helplines",
+      withdraws: "UPI Withdraw Requests",
+      users: "Logged-in Users",
+      settings: "Backup & Settings"
+    };
+
+    const CATEGORY_COLOR_MAP = {
+      emerald: "from-emerald-50 to-emerald-100/60 border-emerald-200/80 text-[#0C831F]",
+      amber: "from-amber-50 to-amber-100/60 border-amber-200/80 text-amber-700",
+      sky: "from-sky-50 to-sky-100/60 border-sky-200/80 text-sky-700",
+      rose: "from-rose-50 to-rose-100/60 border-rose-200/80 text-rose-700",
+      indigo: "from-indigo-50 to-indigo-100/60 border-indigo-200/80 text-indigo-700",
+      orange: "from-orange-50 to-orange-100/60 border-orange-200/80 text-orange-700",
+      purple: "from-purple-50 to-purple-100/60 border-purple-200/80 text-purple-700",
+      slate: "from-slate-100 to-slate-200/60 border-slate-300/80 text-slate-700"
+    };
+
+    const CATEGORY_ICON_SVGS = {
+      store: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+      tools: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+      medical: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`,
+      food: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
+      gift: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`,
+      vehicle: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`,
+      book: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+      star: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      scissors: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>`,
+      phone: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>`,
+      home: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      camera: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`
+    };
+
+    const DEFAULT_CATEGORIES_OBJ = [
+      { name: "Grocery & Daily Needs", short: "Grocery", color: "emerald", icon: "store" },
+      { name: "Poultry & Agro", short: "Poultry", color: "amber", icon: "star" },
+      { name: "Doctors & Clinics", short: "Doctors", color: "sky", icon: "medical" },
+      { name: "Fashion & Garments", short: "Fashion", color: "rose", icon: "gift" },
+      { name: "Electronics & Repair", short: "Repair", color: "indigo", icon: "tools" },
+      { name: "Car & Ambulance", short: "Ambulance", color: "rose", icon: "vehicle" },
+      { name: "Coaching & Schools", short: "Education", color: "purple", icon: "book" },
+      { name: "Electrician & Plumber", short: "Services", color: "slate", icon: "tools" },
+      { name: "Restaurants & Hotels", short: "Hotel & Food", color: "orange", icon: "food" },
+      { name: "Salon & Parlour", short: "Salon & Parlour", color: "rose", icon: "star" }
+    ];
+
+    const DEFAULT_SHOPS = [
+      {
+        id: "urd-1",
+        name: "ApnaMart24 & ApnaMart24 B2B",
+        category: "Grocery & Daily Needs",
+        owner: "Amit Kumar Patra",
+        phone: "7074529365",
+        address: "Urdhabpur, Egra, Purba Medinipur - 721422",
+        hours: "5:00 AM - 10:00 PM • 10-Min Delivery",
+        verified: true,
+        featured: true,
+        image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+        tags: "grocery fmcg kirana b2b wholesale delivery urdhabpur"
+      },
+      {
+        id: "urd-2",
+        name: "Patra Farm (Wholesale & Retail Poultry)",
+        category: "Poultry & Agro",
+        owner: "Amit Kumar Patra",
+        phone: "7074529365",
+        address: "Urdhabpur, Egra, Purba Medinipur - 721422",
+        hours: "5:00 AM - 8:00 PM",
+        verified: true,
+        featured: true,
+        image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80",
+        tags: "chicken broiler poultry farm meat wholesale urdhabpur"
+      },
+      {
+        id: "urd-7",
+        name: "Egra Royal Family Restaurant & Lodge",
+        category: "Restaurants & Hotels",
+        owner: "S. K. Bera",
+        phone: "9800445566",
+        address: "Egra Bus Stand Road, Purba Medinipur - 721429",
+        hours: "8:00 AM - 10:30 PM • AC Rooms & Dining",
+        verified: true,
+        featured: true,
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+        tags: "restaurant hotel lodge biryani thali food room stay egra"
+      },
+      {
+        id: "urd-8",
+        name: "Glamour Touch Salon & Ladies Parlour",
+        category: "Salon & Parlour",
+        owner: "Rina Manna",
+        phone: "9800556677",
+        address: "College More, Egra, Purba Medinipur - 721429",
+        hours: "9:30 AM - 8:30 PM • Bridal & Hair Studio",
+        verified: true,
+        featured: false,
+        image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+        tags: "salon parlour beauty hair cut bridal makeup facial spa egra"
+      }
+    ];
+
+    const DEFAULT_BANNERS = [
+      {
+        id: "ad-1",
+        tag: "10-Min Delivery • Urdhabpur & Egra",
+        title: "ApnaMart24 Grocery & B2B",
+        subtitle: "Fresh daily essentials & wholesale FMCG at best local prices.",
+        ctaText: "Order Now: 7074529365",
+        theme: "emerald",
+        image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80",
+        actionType: "tel",
+        actionValue: "7074529365"
+      },
+      {
+        id: "ad-2",
+        tag: "Farm Fresh Poultry • Urdhabpur",
+        title: "Patra Farm Wholesale & Retail",
+        subtitle: "Direct farm-to-shop broiler & poultry supply in Egra 721422.",
+        ctaText: "WhatsApp Rate Enquiry",
+        theme: "amber",
+        image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80",
+        actionType: "wa",
+        actionValue: "7074529365"
+      },
+      {
+        id: "ad-3",
+        tag: "Pure & Aromatic Spices",
+        title: "ApnaMasala Hub Chilli & Haldi",
+        subtitle: "50g, 100g, 200g & 500g retail and shopkeeper wholesale packs.",
+        ctaText: "Enquire Wholesale",
+        theme: "crimson",
+        image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80",
+        actionType: "wa",
+        actionValue: "7074529365"
+      }
+    ];
+
+    const DEFAULT_DONORS = [
+      { name: "Suman Patra", group: "B+", area: "Urdhabpur", phone: "9800661102" },
+      { name: "Rahul Maity", group: "O+", area: "Egra Bazar", phone: "9800661101" },
+      { name: "Ananya Das", group: "A+", area: "College More, Egra", phone: "9800661103" },
+      { name: "Debashis Jana", group: "AB+", area: "Daudpur", phone: "9800661104" },
+      { name: "Bikram Sahoo", group: "O-", area: "Urdhabpur / Kudi", phone: "9800661105" },
+      { name: "Priyanka Giri", group: "B-", area: "Egra Town", phone: "9800661106" }
+    ];
+
+    const DEFAULT_SOS = [
+      { title: "Egra Sub-Divisional Hospital", area: "Hospital More, Egra", phone: "03220244232" },
+      { title: "Egra Police Station", area: "Egra Town", phone: "03220244225" },
+      { title: "Fire & Emergency Service", area: "Egra Fire Station", phone: "101" },
+      { title: "National Ambulance Helpline", area: "24x7 Toll-Free", phone: "102" },
+      { title: "24x7 Urdhabpur - Egra Ambulance", area: "Urdhabpur Stand / Egra", phone: "9800334455" }
+    ];
+
+    const DEFAULT_HELPLINES = [
+      { badge: "ELECTRICITY", title: "WBSEDCL Power Fault & Bill Helpline", desc: "24x7 West Bengal Electricity complaint & transformer fault support", phone: "19121" },
+      { badge: "CYBER FRAUD", title: "National Cyber Crime & UPI Fraud", desc: "Report online banking, OTP, or UPI payment fraud immediately", phone: "1930" },
+      { badge: "WOMEN HELPLINE", title: "Women Safety & Domestic Support", desc: "24x7 emergency women helpline across West Bengal", phone: "181" },
+      { badge: "CHILDLINE", title: "Childline Emergency Assistance", desc: "24x7 support & protection for children in distress", phone: "1098" },
+      { badge: "FARMER / AGRO", title: "Kisan Call Center (Poultry & Crop)", desc: "Free agricultural & livestock advisory for farmers", phone: "18001801551" },
+      { badge: "LOCAL ADMIN", title: "Egra-I Block & BDO Office", desc: "Administrative inquiries for Urdhabpur, Daudpur & Egra-I", phone: "03220244221" }
+    ];
+
+    // Admin State synced with Amar Egra User App keys
+    let shops = JSON.parse(localStorage.getItem("urdhabpur_businesses_v2") || "null") || [...DEFAULT_SHOPS];
+    let categories = JSON.parse(localStorage.getItem("amar_egra_categories_v1") || "null") || [...DEFAULT_CATEGORIES_OBJ];
+    let banners = JSON.parse(localStorage.getItem("urdhabpur_banners_v1") || "null") || [...DEFAULT_BANNERS];
+    let donors = JSON.parse(localStorage.getItem("urdhabpur_donors_v1") || localStorage.getItem("amar_egra_donors_v1") || "null") || [...DEFAULT_DONORS];
+    let sosList = JSON.parse(localStorage.getItem("amar_egra_sos_v1") || "null") || [...DEFAULT_SOS];
+    let helplines = JSON.parse(localStorage.getItem("amar_egra_helplines_v1") || "null") || [...DEFAULT_HELPLINES];
+    let withdrawRequests = JSON.parse(localStorage.getItem("urdhabpur_withdraws_v1") || "[]");
+    let appUsers = JSON.parse(localStorage.getItem("amar_egra_users_v1") || "[]");
+
+    // Direct Click Listener for Login (Never reloads page)
+    const loginBtn = document.getElementById("loginSubmitBtn");
+    const loginErr = document.getElementById("loginErrorMsg");
+
+    loginBtn.addEventListener("click", async () => {
+      const email = document.getElementById("loginEmailInput").value.trim();
+      const password = document.getElementById("loginPasswordInput").value;
+      loginErr.classList.add("hidden");
+
+      if (!email || !password) {
+        loginErr.textContent = "Please enter both email and password.";
+        loginErr.classList.remove("hidden");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing in...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showToast("Signed in successfully!");
+      } catch (err) {
+        loginErr.textContent = err.message || "Invalid email or password.";
+        loginErr.classList.remove("hidden");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In to Dashboard";
+      }
+    });
+
+    // Firebase Auth State Listener
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("adminWorkspace").classList.remove("hidden");
+        refreshAll();
+        onValue(ref(db, "urdhabpur_app/users"), (snap) => {
+          const val = snap.val();
+          if (val) {
+            appUsers = Object.values(val).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            updateKpis();
+            renderUsersAdmin();
+          }
+        });
+      } else {
+        document.getElementById("adminWorkspace").classList.add("hidden");
+        document.getElementById("loginScreen").classList.remove("hidden");
+      }
+    });
+
+    window.logoutAdmin = async function() {
+      await signOut(auth);
+      document.getElementById("loginPasswordInput").value = "";
+      showToast("Signed out safely.");
+    };
+
+    function syncAllStorage() {
+      try {
+        localStorage.setItem("urdhabpur_businesses_v2", JSON.stringify(shops));
+        localStorage.setItem("amar_egra_categories_v1", JSON.stringify(categories));
+        localStorage.setItem("urdhabpur_banners_v1", JSON.stringify(banners));
+        localStorage.setItem("urdhabpur_donors_v1", JSON.stringify(donors));
+        localStorage.setItem("amar_egra_donors_v1", JSON.stringify(donors));
+        localStorage.setItem("amar_egra_sos_v1", JSON.stringify(sosList));
+        localStorage.setItem("amar_egra_helplines_v1", JSON.stringify(helplines));
+        localStorage.setItem("urdhabpur_withdraws_v1", JSON.stringify(withdrawRequests));
+      } catch (err) {
+        console.warn("Storage full:", err);
+        showToast("Storage full! Use smaller photos or image URLs.");
+      }
+      updateKpis();
+      initCategoryDropdowns();
+
+      if (firebaseEnabled) {
+        const asObj = (arr) => Object.fromEntries(arr.map((x, i) => [x.id || ("k" + i), x]));
+        set(ref(db, "shops"), asObj(shops)).catch(console.warn);
+        set(ref(db, "banners"), asObj(banners)).catch(console.warn);
+        set(ref(db, "helplines"), asObj(helplines)).catch(console.warn);
+        set(ref(db, "urdhabpur_app/active_listings"), asObj(shops.filter(x => !String(x.id).startsWith("urd-")))).catch(console.warn);
+        set(ref(db, "urdhabpur_app/banners"), asObj(banners)).catch(console.warn);
+        set(ref(db, "urdhabpur_app/admin_snapshot"), {
+          shops, categories, banners, donors, sosList, helplines, withdrawRequests, updatedAt: Date.now()
+        }).catch(console.warn);
+      }
+    }
+
+    function initCategoryDropdowns() {
+      const filterEl = document.getElementById("adminShopCatFilter");
+      const formCatEl = document.getElementById("sCategory");
+      const currentFilter = filterEl ? filterEl.value : "All";
+      const currentFormVal = formCatEl ? formCatEl.value : "";
+
+      if (filterEl) {
+        filterEl.innerHTML = `<option value="All">All Categories</option>` + categories.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+        if ([...filterEl.options].some(o => o.value === currentFilter)) filterEl.value = currentFilter;
+      }
+      if (formCatEl) {
+        formCatEl.innerHTML = categories.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+        if ([...formCatEl.options].some(o => o.value === currentFormVal)) formCatEl.value = currentFormVal;
+      }
+    }
+
+    function updateKpis() {
+      const pendingWd = withdrawRequests.filter(r => r.status === "Pending").length;
+      document.getElementById("kpiShops").textContent = shops.length;
+      document.getElementById("kpiAds").textContent = banners.length;
+      document.getElementById("kpiDonors").textContent = donors.length;
+      document.getElementById("kpiHelplines").textContent = helplines.length;
+      document.getElementById("kpiWithdraws").textContent = pendingWd;
+      document.getElementById("kpiUsers").textContent = appUsers.length;
+      document.getElementById("withdrawTabBadge").textContent = pendingWd;
+      document.getElementById("sideWithdrawBadge").textContent = pendingWd;
+      document.getElementById("withdrawPendingLabel").textContent = `${pendingWd} Pending`;
+      document.getElementById("usersTabBadge").textContent = appUsers.length;
+      document.getElementById("sideUsersBadge").textContent = appUsers.length;
+      document.getElementById("usersTotalLabel").textContent = `${appUsers.length} ${appUsers.length === 1 ? "User" : "Users"}`;
+    }
+
+    let customCategoryIconDataUrl = "";
+
+    function renderCategoryIconPicker() {
+      const grid = document.getElementById("catIconPickerGrid");
+      if (!grid) return;
+      const selectedKey = document.getElementById("catIconKey").value || "store";
+      grid.innerHTML = Object.entries(CATEGORY_ICON_SVGS).map(([key, svg]) => {
+        const isActive = !customCategoryIconDataUrl && selectedKey === key;
+        const activeClass = isActive
+          ? "bg-[#0C831F] text-white border-[#0C831F] shadow-xs"
+          : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200";
+        return `
+          <button type="button" onclick="selectPresetCategoryIcon('${key}')" title="${key}" class="h-10 rounded-xl border flex items-center justify-center transition ${activeClass}">
+            ${svg}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.selectPresetCategoryIcon = function(key) {
+      customCategoryIconDataUrl = "";
+      document.getElementById("catIconKey").value = key;
+      document.getElementById("catCustomIconFile").value = "";
+      document.getElementById("catCustomIconPreviewBox").classList.add("hidden");
+      document.getElementById("clearCustomCatIconBtn").classList.add("hidden");
+      renderCategoryIconPicker();
+    };
+
+    window.handleCategoryIconUpload = function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          canvas.width = 96;
+          canvas.height = 96;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, 96, 96);
+          customCategoryIconDataUrl = canvas.toDataURL("image/png", 0.9);
+          document.getElementById("catCustomIconPreview").src = customCategoryIconDataUrl;
+          document.getElementById("catCustomIconPreviewBox").classList.remove("hidden");
+          document.getElementById("clearCustomCatIconBtn").classList.remove("hidden");
+          renderCategoryIconPicker();
+          showToast("Custom category icon uploaded!");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearCustomCategoryIcon = function() {
+      customCategoryIconDataUrl = "";
+      document.getElementById("catCustomIconFile").value = "";
+      document.getElementById("catCustomIconPreviewBox").classList.add("hidden");
+      document.getElementById("clearCustomCatIconBtn").classList.add("hidden");
+      renderCategoryIconPicker();
+    };
+
+    function renderCategoriesAdmin() {
+      document.getElementById("catListCount").textContent = categories.length;
+      const grid = document.getElementById("adminCategoriesGrid");
+      grid.innerHTML = categories.map((cat, idx) => {
+        const bgClass = CATEGORY_COLOR_MAP[cat.color] || CATEGORY_COLOR_MAP.emerald;
+        const iconMarkup = cat.customIcon
+          ? `<img src="${esc(cat.customIcon)}" alt="${esc(cat.short)}" class="w-6 h-6 object-contain rounded" />`
+          : (CATEGORY_ICON_SVGS[cat.icon] || CATEGORY_ICON_SVGS.store);
+        const shopCount = shops.filter(s => s.category === cat.name).length;
+
+        return `
+          <div class="pro-card p-3.5 rounded-2xl flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${bgClass} border flex items-center justify-center shrink-0">
+                ${iconMarkup}
+              </div>
+              <div class="min-w-0">
+                <h4 class="text-xs font-black text-slate-900 truncate">${esc(cat.name)}</h4>
+                <p class="text-[11px] text-slate-500">Short: <strong>${esc(cat.short)}</strong> • ${shopCount} shops</p>
+              </div>
+            </div>
+            <button onclick="deleteCategory(${idx})" title="Remove Category" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold shrink-0">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.addNewCategory = function(e) {
+      e.preventDefault();
+      const name = document.getElementById("catFullName").value.trim();
+      const short = document.getElementById("catShortName").value.trim();
+      const color = document.getElementById("catColorTheme").value;
+      const icon = document.getElementById("catIconKey").value;
+      if (categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+        showToast("This category already exists!");
+        return;
+      }
+      categories.push({ name, short, color, icon, customIcon: customCategoryIconDataUrl || "" });
+      syncAllStorage();
+      renderCategoriesAdmin();
+      e.target.reset();
+      clearCustomCategoryIcon();
+      showToast(`Category "${short}" added!`);
+    };
+
+    window.deleteCategory = function(idx) {
+      if (categories.length <= 1) {
+        showToast("At least one category must remain.");
+        return;
+      }
+      categories.splice(idx, 1);
+      syncAllStorage();
+      renderCategoriesAdmin();
+      showToast("Category removed.");
+    };
+
+    window.renderAdminShops = function() {
+      const q = (document.getElementById("adminShopSearch").value || "").trim().toLowerCase();
+      const cat = document.getElementById("adminShopCatFilter").value;
+      const grid = document.getElementById("adminShopsGrid");
+      const fallbackImg = "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=800&q=80";
+
+      const filtered = shops.filter(s => {
+        const matchCat = cat === "All" || s.category === cat;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.phone.includes(q) || s.address.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full pro-card p-10 rounded-2xl text-center text-xs font-bold text-slate-500">No matching shops found. Click "+ Add New Shop" to create one.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-32 bg-slate-100">
+            <img src="${esc(s.image || fallbackImg)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover" />
+            <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+              ${s.featured ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-300 text-amber-950 shadow-xs">★ FEATURED</span>' : ''}
+              ${s.verified ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500 text-white shadow-xs">✓ VERIFIED</span>' : ''}
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold text-[#0C831F] uppercase tracking-wider">${esc(s.category)}</span>
+              <h4 class="text-sm font-black text-slate-900 mt-0.5 leading-snug">${esc(s.name)}</h4>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-1">📍 ${esc(s.address)}</p>
+              <p class="text-xs font-bold text-slate-700 mt-1">📞 ${esc(s.phone)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 mt-3.5 pt-3 border-t border-slate-100">
+              <button onclick="toggleShopFlag('${s.id}', 'featured')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border ${s.featured ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-600'}">★</button>
+              <button onclick="toggleShopFlag('${s.id}', 'verified')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border ${s.verified ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-600'}">✓</button>
+              <button onclick="editShop('${s.id}')" class="flex-1 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold">Edit</button>
+              <button onclick="deleteShop('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    function renderBannersAdmin() {
+      document.getElementById("adListCount").textContent = banners.length;
+      const container = document.getElementById("adminBannersContainer");
+      const fallbackImg = "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=80";
+
+      container.innerHTML = banners.map((ad, idx) => `
+        <div class="pro-card rounded-2xl p-3.5 flex items-center gap-3.5">
+          <img src="${esc(ad.image || fallbackImg)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-slate-100" />
+          <div class="flex-1 min-w-0">
+            <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-100 text-[#0C831F]">${esc(ad.tag)}</span>
+            <h4 class="text-sm font-black text-slate-900 truncate mt-1">${esc(ad.title)}</h4>
+            <p class="text-xs text-slate-500 truncate">${esc(ad.subtitle)}</p>
+            <p class="text-[11px] font-bold text-slate-700 mt-1">CTA: ${esc(ad.ctaText)} → ${esc(ad.actionValue)}</p>
+          </div>
+          <div class="flex flex-col gap-1.5 shrink-0">
+            ${idx > 0 ? `<button onclick="promoteBanner(${idx})" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">#1 Spot</button>` : '<span class="text-[10px] font-black text-[#0C831F] text-center">TOP #1</span>'}
+            <button onclick="removeBanner(${idx})" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-[11px] font-bold">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderSosAndDonorsAdmin() {
+      document.getElementById("adminDonorsList").innerHTML = donors.map((d, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-700 font-black flex items-center justify-center">${esc(d.group)}</span>
+            <div>
+              <p class="font-extrabold text-slate-900">${esc(d.name)}</p>
+              <p class="text-[11px] text-slate-500">📍 ${esc(d.area)} • 📞 ${esc(d.phone)}</p>
+            </div>
+          </div>
+          <button onclick="deleteDonor(${idx})" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-bold">✕</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminSosList").innerHTML = sosList.map((s, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div>
+            <p class="font-extrabold text-slate-900">${esc(s.title)}</p>
+            <p class="text-[11px] text-slate-500">📍 ${esc(s.area)} • 📞 ${esc(s.phone)}</p>
+          </div>
+          <button onclick="deleteSos(${idx})" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-bold">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function renderHelplinesAdmin() {
+      document.getElementById("adminHelplinesList").innerHTML = helplines.map((h, idx) => `
+        <div class="pro-card p-4 rounded-2xl flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">${esc(h.badge)}</span>
+            <h4 class="text-sm font-black text-slate-900 mt-1">${esc(h.title)}</h4>
+            <p class="text-xs text-slate-500">${esc(h.desc)}</p>
+            <p class="text-xs font-extrabold text-[#0C831F] mt-1">📞 ${esc(h.phone)}</p>
+          </div>
+          <button onclick="deleteHelpline(${idx})" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold shrink-0">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function renderWithdrawsAdmin() {
+      const list = document.getElementById("adminWithdrawsList");
+      if (!list) return;
+      if (withdrawRequests.length === 0) {
+        list.innerHTML = `<div class="col-span-full pro-card p-8 rounded-2xl text-center text-xs font-bold text-slate-500">No UPI withdrawal requests yet.</div>`;
+        return;
+      }
+      list.innerHTML = withdrawRequests.map((r, idx) => `
+        <div class="pro-card p-4 rounded-2xl space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-base font-black text-slate-900">₹${esc(r.amount)}</strong>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${r.status === 'Paid' ? 'bg-emerald-100 text-[#0C831F]' : r.status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}">${esc(r.status)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <span class="font-bold text-slate-800 truncate">${esc(r.upiId)}</span>
+            <button type="button" onclick="copyUpiId('${esc(r.upiId)}')" class="text-[10px] font-extrabold text-[#0C831F] shrink-0">Copy UPI</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Ref Code: <strong>${esc(r.code)}</strong> • Date: ${esc(r.date)}</p>
+          ${r.status === "Pending" ? `
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="updateWithdrawStatus(${idx}, 'Paid')" class="flex-1 py-2 rounded-xl bg-[#0C831F] text-white font-extrabold">✓ Mark Paid</button>
+              <button type="button" onclick="updateWithdrawStatus(${idx}, 'Rejected')" class="flex-1 py-2 rounded-xl bg-red-600 text-white font-extrabold">✕ Reject</button>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    window.copyUpiId = function(upi) {
+      const temp = document.createElement("textarea");
+      temp.value = upi;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast(`UPI ID copied: ${upi}`);
+    };
+
+    window.updateWithdrawStatus = function(idx, status) {
+      if (!withdrawRequests[idx]) return;
+      withdrawRequests[idx].status = status;
+      syncAllStorage();
+      renderWithdrawsAdmin();
+      showToast(`Withdrawal marked as ${status}!`);
+    };
+
+    function renderUsersAdmin() {
+      const list = document.getElementById("adminUsersList");
+      if (!list) return;
+      if (appUsers.length === 0) {
+        list.innerHTML = `<div class="col-span-full pro-card p-8 rounded-2xl text-center text-xs font-bold text-slate-500">No users have logged in yet.</div>`;
+        return;
+      }
+      list.innerHTML = appUsers.map(u => `
+        <div class="pro-card p-4 rounded-2xl flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-full bg-purple-100 text-purple-800 font-black text-sm flex items-center justify-center shrink-0">${esc((u.name || u.email || "?").charAt(0).toUpperCase())}</span>
+            <div class="min-w-0">
+              <p class="text-sm font-black text-slate-900 truncate">${esc(u.name || "User")}</p>
+              <p class="text-[11px] text-slate-500 truncate">${esc(u.email)}</p>
+              <p class="text-[10px] font-bold text-slate-400 mt-0.5">Last login: ${esc(u.lastLogin || "—")}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-[#0C831F] text-[10px] font-extrabold shrink-0">${esc(u.method || "Email")}</span>
+        </div>
+      `).join("");
+    }
+
+    // Backup & Restore JSON
+    window.exportBackupJson = function() {
+      const backup = { shops, categories, banners, donors, sosList, helplines, withdrawRequests, appUsers, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `amar_egra_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Backup JSON downloaded!");
+    };
+
+    window.importBackupJson = function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.shops)) shops = data.shops;
+          if (Array.isArray(data.categories)) categories = data.categories;
+          if (Array.isArray(data.banners)) banners = data.banners;
+          if (Array.isArray(data.donors)) donors = data.donors;
+          if (Array.isArray(data.sosList)) sosList = data.sosList;
+          if (Array.isArray(data.helplines)) helplines = data.helplines;
+          if (Array.isArray(data.withdrawRequests)) withdrawRequests = data.withdrawRequests;
+          syncAllStorage();
+          refreshAll();
+          showToast("Backup restored successfully!");
+        } catch (err) {
+          showToast("Invalid backup JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // Section Navigation
+    window.switchAdminSection = function(sec) {
+      document.querySelectorAll(".admin-sec").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById(`sec-${sec}`);
+      if (target) target.classList.remove("hidden");
+      document.getElementById("pageTitle").textContent = SECTION_TITLES[sec] || "Dashboard";
+
+      ["shops", "categories", "ads", "sos", "helplines", "withdraws", "users", "settings"].forEach(id => {
+        const mobBtn = document.getElementById(`tabBtn-${id}`);
+        if (mobBtn) {
+          mobBtn.className = id === sec
+            ? "px-3.5 py-2 rounded-xl bg-[#0C831F] text-white text-xs font-extrabold whitespace-nowrap transition"
+            : "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap transition";
+        }
+        const sideBtn = document.getElementById(`sideBtn-${id}`);
+        if (sideBtn) {
+          const isFlexBetween = id === "withdraws" || id === "users";
+          sideBtn.className = id === sec
+            ? `side-nav-btn w-full flex items-center ${isFlexBetween ? 'justify-between' : 'gap-3'} px-3.5 py-2.5 rounded-xl bg-[#0C831F] text-white text-xs font-extrabold transition`
+            : `side-nav-btn w-full flex items-center ${isFlexBetween ? 'justify-between' : 'gap-3'} px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 text-xs font-bold transition`;
+        }
+      });
+    };
+
+    // Shop CRUD
+    window.handleImageUpload = function(event, inputId, previewId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxWidth = 800;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          document.getElementById(inputId).value = compressedDataUrl;
+          const previewImg = document.getElementById(previewId);
+          previewImg.src = compressedDataUrl;
+          previewImg.classList.remove("hidden");
+          const wrap = document.getElementById(previewId + "Wrap");
+          if (wrap) wrap.classList.remove("hidden");
+          showToast("Photo uploaded & optimized!");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.updatePreviewFromUrl = function(inputId, previewId) {
+      const val = document.getElementById(inputId).value.trim();
+      const previewImg = document.getElementById(previewId);
+      const wrap = document.getElementById(previewId + "Wrap");
+      if (val) {
+        previewImg.src = val;
+        previewImg.classList.remove("hidden");
+        if (wrap) wrap.classList.remove("hidden");
+      } else {
+        previewImg.classList.add("hidden");
+        if (wrap) wrap.classList.add("hidden");
+      }
+    };
+
+    window.clearUploadedPhoto = function(inputId, fileInputId, wrapId) {
+      document.getElementById(inputId).value = "";
+      const fileEl = document.getElementById(fileInputId);
+      if (fileEl) fileEl.value = "";
+      const wrap = document.getElementById(wrapId);
+      if (wrap) wrap.classList.add("hidden");
+    };
+
+    window.openShopFormModal = function() {
+      document.getElementById("shopModalTitle").textContent = "Add New Shop / Service";
+      document.getElementById("editShopId").value = "";
+      document.getElementById("sName").value = "";
+      if (categories.length) document.getElementById("sCategory").value = categories[0].name;
+      document.getElementById("sPhone").value = "";
+      document.getElementById("sAddress").value = "";
+      document.getElementById("sOwner").value = "";
+      document.getElementById("sHours").value = "9:00 AM - 9:00 PM";
+      document.getElementById("sImage").value = "";
+      document.getElementById("sImageFile").value = "";
+      document.getElementById("sImagePreviewWrap").classList.add("hidden");
+      document.getElementById("sTags").value = "";
+      document.getElementById("sDesc").value = "";
+      document.getElementById("sExtraImages").value = "";
+      document.getElementById("sVerified").checked = true;
+      document.getElementById("sFeatured").checked = false;
+      const m = document.getElementById("shopFormModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    };
+
+    window.editShop = function(id) {
+      const target = shops.find(s => s.id === id);
+      if (!target) return;
+      document.getElementById("shopModalTitle").textContent = "Edit Shop Details";
+      document.getElementById("editShopId").value = target.id;
+      document.getElementById("sName").value = target.name;
+      document.getElementById("sCategory").value = target.category;
+      document.getElementById("sPhone").value = target.phone;
+      document.getElementById("sAddress").value = target.address;
+      document.getElementById("sOwner").value = target.owner || "";
+      document.getElementById("sHours").value = target.hours;
+      document.getElementById("sImage").value = target.image || "";
+      document.getElementById("sImageFile").value = "";
+      updatePreviewFromUrl("sImage", "sImagePreview");
+      document.getElementById("sTags").value = target.tags || "";
+      document.getElementById("sDesc").value = target.description || "";
+      const extras = Array.isArray(target.images) ? target.images.slice(1).join(", ") : "";
+      document.getElementById("sExtraImages").value = extras;
+      document.getElementById("sVerified").checked = !!target.verified;
+      document.getElementById("sFeatured").checked = !!target.featured;
+      const m = document.getElementById("shopFormModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    };
+
+    window.closeShopFormModal = function() {
+      const m = document.getElementById("shopFormModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    };
+
+    window.saveShopForm = function(e) {
+      e.preventDefault();
+      const existingId = document.getElementById("editShopId").value;
+      const coverImg = document.getElementById("sImage").value.trim() || "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=800&q=80";
+      const extraImgs = (document.getElementById("sExtraImages").value || "").split(",").map(u => u.trim()).filter(Boolean);
+      const payload = {
+        id: existingId || "shop-" + Date.now(),
+        name: document.getElementById("sName").value.trim(),
+        category: document.getElementById("sCategory").value,
+        phone: document.getElementById("sPhone").value.trim(),
+        address: document.getElementById("sAddress").value.trim(),
+        owner: document.getElementById("sOwner").value.trim() || "Proprietor",
+        hours: document.getElementById("sHours").value.trim(),
+        image: coverImg,
+        images: [coverImg, ...extraImgs],
+        description: document.getElementById("sDesc").value.trim(),
+        tags: document.getElementById("sTags").value.trim().toLowerCase(),
+        verified: document.getElementById("sVerified").checked,
+        featured: document.getElementById("sFeatured").checked
+      };
+      if (existingId) {
+        const idx = shops.findIndex(s => s.id === existingId);
+        if (idx !== -1) shops[idx] = payload;
+        showToast("Shop updated!");
+      } else {
+        shops.unshift(payload);
+        showToast("New shop published!");
+      }
+      syncAllStorage();
+      renderAdminShops();
+      closeShopFormModal();
+    };
+
+    window.toggleShopFlag = function(id, flag) {
+      const shop = shops.find(s => s.id === id);
+      if (!shop) return;
+      shop[flag] = !shop[flag];
+      syncAllStorage();
+      renderAdminShops();
+      showToast(`Updated ${flag} status`);
+    };
+
+    window.deleteShop = function(id) {
+      shops = shops.filter(s => s.id !== id);
+      syncAllStorage();
+      renderAdminShops();
+      showToast("Shop removed.");
+    };
+
+    // Banner CRUD
+    window.syncAdTagFromType = function() {
+      const adType = document.getElementById("adType").value;
+      document.getElementById("adTag").value = `${adType} • Egra`;
+    };
+
+    window.toggleAdActionInput = function() {
+      const type = document.getElementById("adActionType").value;
+      const valInput = document.getElementById("adActionValue");
+      if (type === "none") {
+        valInput.disabled = true;
+        valInput.value = "";
+        valInput.placeholder = "No link needed";
+      } else {
+        valInput.disabled = false;
+        valInput.placeholder = type === "url" ? "https://..." : "e.g., 7074529365";
+      }
+    };
+
+    window.saveNewBanner = function(e) {
+      e.preventDefault();
+      const actionType = document.getElementById("adActionType").value;
+      const actionValue = document.getElementById("adActionValue").value.trim();
+      if (actionType !== "none" && !actionValue) {
+        showToast("Please enter a phone number or link.");
+        return;
+      }
+      banners.unshift({
+        id: "ad-" + Date.now(),
+        adType: document.getElementById("adType").value,
+        tag: document.getElementById("adTag").value.trim(),
+        title: document.getElementById("adTitle").value.trim(),
+        subtitle: document.getElementById("adSubtitle").value.trim(),
+        image: document.getElementById("adImage").value.trim() || "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=80",
+        ctaText: document.getElementById("adCtaText").value.trim() || "Learn More",
+        theme: document.getElementById("adTheme").value,
+        actionType,
+        actionValue
+      });
+      syncAllStorage();
+      renderBannersAdmin();
+      e.target.reset();
+      document.getElementById("adActionValue").disabled = false;
+      document.getElementById("adImagePreview").classList.add("hidden");
+      showToast("Banner ad published!");
+    };
+
+    window.promoteBanner = function(idx) {
+      const [item] = banners.splice(idx, 1);
+      banners.unshift(item);
+      syncAllStorage();
+      renderBannersAdmin();
+      showToast("Moved banner to #1 spot!");
+    };
+
+    window.removeBanner = function(idx) {
+      banners.splice(idx, 1);
+      syncAllStorage();
+      renderBannersAdmin();
+      showToast("Banner ad removed.");
+    };
+
+    // SOS & Donor CRUD
+    window.addBloodDonor = function(e) {
+      e.preventDefault();
+      donors.unshift({
+        name: document.getElementById("donorName").value.trim(),
+        group: document.getElementById("donorGroup").value,
+        phone: document.getElementById("donorPhone").value.trim(),
+        area: document.getElementById("donorArea").value.trim()
+      });
+      syncAllStorage();
+      renderSosAndDonorsAdmin();
+      e.target.reset();
+      showToast("Blood donor added!");
+    };
+
+    window.deleteDonor = function(idx) {
+      donors.splice(idx, 1);
+      syncAllStorage();
+      renderSosAndDonorsAdmin();
+      showToast("Donor removed.");
+    };
+
+    window.addSosContact = function(e) {
+      e.preventDefault();
+      sosList.unshift({
+        title: document.getElementById("sosTitle").value.trim(),
+        area: document.getElementById("sosArea").value.trim(),
+        phone: document.getElementById("sosPhone").value.trim()
+      });
+      syncAllStorage();
+      renderSosAndDonorsAdmin();
+      e.target.reset();
+      showToast("Emergency contact added!");
+    };
+
+    window.deleteSos = function(idx) {
+      sosList.splice(idx, 1);
+      syncAllStorage();
+      renderSosAndDonorsAdmin();
+      showToast("Emergency contact removed.");
+    };
+
+    // Helpline CRUD
+    window.addPublicHelpline = function(e) {
+      e.preventDefault();
+      helplines.unshift({
+        badge: document.getElementById("hlBadge").value.trim().toUpperCase(),
+        title: document.getElementById("hlTitle").value.trim(),
+        desc: document.getElementById("hlDesc").value.trim(),
+        phone: document.getElementById("hlPhone").value.trim()
+      });
+      syncAllStorage();
+      renderHelplinesAdmin();
+      e.target.reset();
+      showToast("Public helpline added!");
+    };
+
+    window.deleteHelpline = function(idx) {
+      helplines.splice(idx, 1);
+      syncAllStorage();
+      renderHelplinesAdmin();
+      showToast("Helpline removed.");
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-4");
+      t.classList.add("opacity-100", "translate-y-0");
+      setTimeout(() => {
+        t.classList.add("opacity-0", "translate-y-4");
+        t.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function refreshAll() {
+      updateKpis();
+      renderAdminShops();
+      renderCategoryIconPicker();
+      renderCategoriesAdmin();
+      renderBannersAdmin();
+      renderSosAndDonorsAdmin();
+      renderHelplinesAdmin();
+      renderWithdrawsAdmin();
+      renderUsersAdmin();
+    }
+
+    window.addEventListener("load", () => {
+      initCategoryDropdowns();
+    });
+  </script>
+</body>
+</html>
